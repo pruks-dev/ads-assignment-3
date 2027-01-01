@@ -10,21 +10,7 @@ from typing import Any
 
 
 def make_grid(rows: int, cols: int, fill: Any = 0) -> list[list[Any]]:
-    """Create a rows x cols 2D list filled with `fill` WITHOUT row aliasing.
-
-    Context (Mutable Aliasing Trap):
-      Writing `[[fill] * cols] * rows` creates `rows` references to the SAME
-      inner list object, so mutating `grid[0][1]` mutates every row!
-
-    Requirements:
-      - Return a list of `rows` independent lists, each of length `cols`
-        initialized with `fill`.
-      - Mutating `grid[r][c]` must NEVER affect any other row `grid[r2][c]`.
-      - Handle `rows == 0` (returns `[]`) and `cols == 0` (returns `[[] for _ in range(rows)]`).
-
-    Target Time Complexity: O(rows * cols)
-    """
-    # TODO (Commit 3): Build rows independent inner lists
+    return [[fill for _ in range(cols)] for _ in range(rows)]
     pass
 
 
@@ -70,8 +56,9 @@ class DynamicArray:
           - Also support negative indices `-self._n <= k < 0` by translating
             `k += self._n` before checking bounds (e.g., `arr[-1]` is the last item).
         """
-        # TODO (Commit 3, then extend in Commit 4 for negative indices)
-        pass
+        if not 0 <= k < self._n:
+            raise IndexError("invalid index")
+        return self._A[k]
 
     def append(self, obj: Any) -> None:
         """Add object to end of the array in O(1)* amortized time.
@@ -80,7 +67,10 @@ class DynamicArray:
           - If `self._n == self._capacity`, double capacity via `self._resize(2 * self._capacity)`.
           - Store `obj` at `self._A[self._n]` and increment `self._n`.
         """
-        # TODO (Commit 3)
+        if self._n == self._capacity:
+            self._resize(2 * self._capacity)
+        self._A[self._n] = obj
+        self._n += 1
         pass
 
     def _resize(self, c: int) -> None:
@@ -91,7 +81,11 @@ class DynamicArray:
           - Copy all `self._n` existing elements from `self._A` into `B`.
           - Set `self._A = B` and `self._capacity = c`.
         """
-        # TODO (Commit 3)
+        B = self._make_array(c)
+        for k in range(self._n):
+            B[k] = self._A[k]
+        self._A = B
+        self._capacity = c
         pass
 
     # --- Commit 4 (Problem 2: insert & pop with shrinking) ---

@@ -163,5 +163,12 @@ def sort_records_insertion(records: list[tuple[Any, ...]], key_index: int = 0) -
 
     Target Time Complexity: O(n) best/nearly-sorted | O(n^2) worst | O(1) space
     """
-    # TODO (Commit 5): Implement stable in-place Insertion Sort
+    for i in range(1, len(records)):
+        cur = records[i]
+        cur_key = cur[key_index]
+        j = i
+        while j > 0 and records[j - 1][key_index] > cur_key:
+            records[j] = records[j - 1]
+            j -= 1
+        records[j] = cur
     pass
